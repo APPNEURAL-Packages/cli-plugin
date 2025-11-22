@@ -23,9 +23,9 @@ export async function handleInfo(registry: PluginRegistry, pluginName: string) {
     ["Type", "Items"],
     [
       ["Commands", (record.manifest.commands ?? []).map((c) => c.name).join(", ") || "-"],
-      ["Tools", (record.manifest.tools ?? []).map((c) => c.name).join(", ") || "-"],
-      ["Apps", (record.manifest.apps ?? []).map((c) => c.name).join(", ") || "-"],
-      ["Templates", (record.manifest.templates ?? []).map((c) => c.name).join(", ") || "-"],
+      ["Tool", (record.manifest.tools ?? []).map((c) => c.name).join(", ") || "-"],
+      ["App", (record.manifest.apps ?? []).map((c) => c.name).join(", ") || "-"],
+      ["Template", (record.manifest.templates ?? []).map((c) => c.name).join(", ") || "-"],
       ["Engines", (record.manifest.engines ?? []).map((c) => c.name).join(", ") || "-"],
       ["Agents", (record.manifest.agents ?? []).map((c) => c.name).join(", ") || "-"],
     ],

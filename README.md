@@ -1,4 +1,4 @@
-# appneural-cli-plugins
+# appneural-cli-plugin
 
 This package provides plugin management commands for the APPNEURAL CLI ecosystem.
 

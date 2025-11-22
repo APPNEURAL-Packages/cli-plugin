@@ -56,7 +56,7 @@ export async function registerPluginCLI(program: Command) {
   await registry.load();
   const loader = new PluginLoader({ cli: program });
 
-  const plugins = program.command("plugins").description("Manage anx plugins");
+  const plugins = program.command("plugin").description("Manage anx plugins");
 
   plugins.command("list").option("--enabled", "Only show enabled").action(wrap((options) => handleList(registry, options)));
 
@@ -168,10 +168,10 @@ export async function registerPluginCLI(program: Command) {
   migrate.command("run <file>").action(wrap((file) => handleMigrateRun(file)));
   migrate.command("<pluginName>").action(wrap((pluginName) => handleMigrate(pluginName)));
 
-  const templates = plugins.command("templates").description("Plugin templates").action(wrap(() => handleTemplates(registry)));
-  templates.command("list").action(wrap(() => handleTemplatesList(registry)));
-  templates.command("install <templateName>").action(wrap((templateName) => handleTemplatesInstall(templateName)));
-  templates.command("show").description("Show templates per plugin").action(wrap(() => handleTemplates(registry)));
+  const template = plugins.command("template").description("Plugin template registry").action(wrap(() => handleTemplates(registry)));
+  template.command("list").action(wrap(() => handleTemplatesList(registry)));
+  template.command("install <templateName>").action(wrap((templateName) => handleTemplatesInstall(templateName)));
+  template.command("show").description("Show templates per plugin").action(wrap(() => handleTemplates(registry)));
 
   const marketplace = plugins.command("marketplace").description("Plugin marketplace");
   marketplace.action(wrap(handleMarketplace));

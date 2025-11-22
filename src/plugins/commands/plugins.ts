@@ -99,7 +99,7 @@ export async function registerPluginCommands(cli: Command) {
   // Auto-bind installed plugins
   await bindInstalledPlugins(cli, registry);
 
-  const plugins = cli.command("plugins").description("Manage anx plugins");
+  const plugins = cli.command("plugin").description("Manage anx plugins");
 
   plugins
     .command("list")
@@ -140,9 +140,9 @@ export async function registerPluginCommands(cli: Command) {
       console.log(`Source: ${plugin.source}`);
       console.log(`Enabled: ${plugin.enabled}`);
       console.log(`Commands: ${formatList(plugin.manifest.commands?.map((c) => c.name) ?? [])}`);
-      console.log(`Tools: ${formatList(plugin.manifest.tools?.map((t) => t.name) ?? [])}`);
-      console.log(`Apps: ${formatList(plugin.manifest.apps?.map((a) => a.name) ?? [])}`);
-      console.log(`Templates: ${formatList(plugin.manifest.templates?.map((t) => t.name) ?? [])}`);
+      console.log(`Tool: ${formatList(plugin.manifest.tools?.map((t) => t.name) ?? [])}`);
+      console.log(`App: ${formatList(plugin.manifest.apps?.map((a) => a.name) ?? [])}`);
+      console.log(`Template: ${formatList(plugin.manifest.templates?.map((t) => t.name) ?? [])}`);
     });
 
   plugins
@@ -516,8 +516,8 @@ export async function registerPluginCommands(cli: Command) {
         return;
       }
       console.log(`Commands: ${formatList(record.manifest.commands?.map((c) => c.name) ?? [])}`);
-      console.log(`Tools: ${formatList(record.manifest.tools?.map((t) => t.name) ?? [])}`);
-      console.log(`Apps: ${formatList(record.manifest.apps?.map((a) => a.name) ?? [])}`);
+      console.log(`Tool: ${formatList(record.manifest.tools?.map((t) => t.name) ?? [])}`);
+      console.log(`App: ${formatList(record.manifest.apps?.map((a) => a.name) ?? [])}`);
     });
 
   plugins
@@ -627,9 +627,9 @@ export async function registerPluginCommands(cli: Command) {
       log.info(`Running migrations for ${pluginName} (stub).`);
     });
 
-  const templates = plugins.command("templates").description("Plugin templates");
+  const template = plugins.command("template").description("Plugin templates");
 
-  templates
+  template
     .command("list")
     .description("List templates")
     .action(() => {
@@ -640,7 +640,7 @@ export async function registerPluginCommands(cli: Command) {
       console.log(formatList(templatesSet));
     });
 
-  templates
+  template
     .command("install <templateName>")
     .description("Install a template")
     .action((templateName: string) => {
