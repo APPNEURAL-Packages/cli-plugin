@@ -2,7 +2,7 @@ import { Command } from "commander";
 import { registerPluginCLI } from "./commands/plugin.js";
 
 const program = new Command();
-program.name("anx").description("AppNeural CLI with plugin support").version("0.1.15");
+program.name("anx").description("APPNEURAL CLI with plugin support").version("0.1.15");
 
 await registerPluginCLI(program);
 
